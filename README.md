@@ -1,137 +1,76 @@
-# React Code Generator AI — Complete Version
+# React Code Generator AI
 
-This version is a real AI code generator.
+An AI-powered React code generator that helps users generate React components and application code from prompts, making frontend development faster and easier.
 
-## Architecture
+## 🚀 Features
 
-Browser / React UI
-        |
-        | POST /api/generate
-        v
-Node + Express backend
-        |
-        | OpenAI Responses API
-        v
-OpenAI model
-        |
-        v
-Actual generated source code
+- Generate React code using AI-powered prompts.
+- Simple and user-friendly interface.
+- React-based frontend.
+- Backend API using Node.js and Express (if configured).
+- Organized project structure for easy development.
 
-The OpenAI API key is kept on the backend and is NOT exposed to React.
+## 🛠️ Tech Stack
 
-## 1. Requirements
+- React.js
+- JavaScript
+- CSS
+- Node.js
+- Express.js
+- npm
 
-Install Node.js 18 or newer.
+## 📁 Project Structure
 
-## 2. Install packages
+```text
+react-code-generator-ai/
+├── server/
+│   └── index.js
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── styles.css
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-From this project folder:
+## ⚙️ Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/abhiramss12/react-code-generator-ai.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd react-code-generator-ai
+```
+
+3. Install dependencies:
 
 ```bash
 npm install
 ```
 
-## 3. Add your OpenAI API key
+4. Configure environment variables using `.env.example` as a reference. Add any required API keys to your local `.env` file.
 
-Copy `.env.example` to `.env`.
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-macOS/Linux:
-
-```bash
-cp .env.example .env
-```
-
-Open `.env` and set:
-
-```env
-OPENAI_API_KEY=your_real_api_key
-OPENAI_MODEL=gpt-5.6-luna
-PORT=3001
-```
-
-The model can be changed later by changing `OPENAI_MODEL`.
-
-## 4. Start the AI backend
-
-Open Terminal 1:
-
-```bash
-npm run server
-```
-
-You should see:
-
-```text
-AI generator server running at http://localhost:3001
-```
-
-## 5. Start React
-
-Open Terminal 2 in the same folder:
+5. Start the application using the scripts defined in `package.json`:
 
 ```bash
 npm run dev
 ```
 
-Open:
+## 🎯 Purpose
 
-```text
-http://localhost:5173
-```
+This project explores AI-assisted frontend development and demonstrates how React and backend technologies can be combined to build a code-generation application.
 
-## 6. Test
+## 👨‍💻 Author
 
-Enter:
+**Abhiram S S**
 
-```text
-generate a prime number code in javascript
-```
-
-Click Generate Code.
-
-The output should be actual generated JavaScript, for example a real `isPrime()` implementation — not the prompt copied into a component.
-
-## Important security rule
-
-Never put the OpenAI API key directly in:
-
-- `src/App.jsx`
-- browser JavaScript
-- `VITE_*` environment variables
-- GitHub/public source code
-
-The key belongs in the server-side `.env` file.
-
-## Production build
-
-```bash
-npm run build
-npm run preview
-```
-
-For production, deploy the React frontend and Node backend separately or serve the built frontend from the backend.
-
-## API contract
-
-Frontend sends:
-
-```json
-{
-  "prompt": "generate a prime number code in javascript"
-}
-```
-
-Backend returns:
-
-```json
-{
-  "code": "function isPrime(num) { ... }",
-  "model": "gpt-5.6-luna"
-}
-```
+GitHub: [@abhiramss12](https://github.com/abhiramss12)
